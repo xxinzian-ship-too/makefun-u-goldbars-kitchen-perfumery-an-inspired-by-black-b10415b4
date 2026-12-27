@@ -36,6 +36,7 @@ def atomic_write(path, content):
             fh.flush()
             os.fsync(fh.fileno())
         os.replace(scratch, path)
+        os.chmod(path, 0o644)
     except BaseException:
         try:
             os.unlink(scratch)
